@@ -4,6 +4,19 @@ All notable changes to `@wovenui/core` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-03
+
+### Added
+
+- `focus-ring([$offset])` mixin: the focus outline from the `border-focus` tokens, with an optional offset (a `$border-widths` key, negative allowed, a length, `calc()` or `var()`).
+- Every theme block and the `dark-theme` mixin set `color-scheme`, so scrollbars, date pickers and other native parts follow the theme.
+
+### Changed
+
+- `border-focus-offset` defaults to `0px` (was `2px`), and base buttons draw a thin `text-on-brand` line inside the ring. Set `"border-focus-offset": 2px` in `$light-theme` and `$dark-theme` for the earlier gap.
+- The `hidden` attribute always hides, whatever display class or rule the element has; `hidden="until-found"` excepted. Remove the attribute to show the element.
+- `apply()` emits mixins with child rules (`gap`, `gap-x`, `gap-y`, `stretch`, `space-x`, `space-y`) last in each group, so a group gives one parent rule, then its child rules.
+
 ## [2.5.0] - 2026-11-18
 
 ### Added

@@ -758,10 +758,10 @@
     }
   },
   {
-    "description": "Feature flags: feature name to boolean; a flag set to false removes that feature's classes (theme also removes all tokens, base removes the base layer), and a feature missing from the map counts as on.\n",
+    "description": "Feature flags: feature name to boolean; a flag set to false removes that feature's classes (theme also removes all tokens, base removes the base layer), and a feature missing from the map counts as on.\n\n- alignments: Vertical alignment classes (`align-top`, `align-middle`)\n- animations: Animation classes (`animate-spin`, `hover-ready`)\n- backdrops: Backdrop filter classes\n- base: Base element styles and `.sr-only`; needs no utility classes\n- borders: Border width, color, style and radius classes\n- container: `.container`, `.container.flex`, `.container.grid`\n- container-queries: Query container classes (`container-inline-size`, `container-sidebar`)\n- cursors: Cursor classes\n- displays: Display, visibility, overflow and truncation classes; not `.flex` or `.grid`\n- flex: `.flex`, `.flex.inline`, `.flex@{breakpoint}` and every flex modifier and child class\n- grid: `.grid`, `.grid.inline`, `.grid@{breakpoint}`, every grid modifier and the span classes\n- opacity: Opacity classes\n- position: Position, offset and inset classes\n- shadows: Shadow classes\n- sizing: Width, height, minimum and maximum size classes\n- spacing: Padding, margin, gap and space classes\n- theme: All tokens and the color classes\n- tooltips: Tooltip styles\n- transforms: Transform classes\n- transitions: Transition, duration, easing and delay classes\n- typography: Font size, weight, line height, tracking, alignment, case, decoration and wrapping classes\n- z-index: Z-index classes\n",
     "commentRange": {
       "start": 6,
-      "end": 7
+      "end": 30
     },
     "context": {
       "type": "variable",
@@ -769,8 +769,8 @@
       "value": "(\n    \"alignments\": true,\n    \"animations\": true,\n    \"backdrops\": true,\n    \"base\": true,\n    \"borders\": true,\n    \"container\": true,\n    \"container-queries\": true,\n    \"cursors\": true,\n    \"displays\": true,\n    \"flex\": true,\n    \"grid\": true,\n    \"opacity\": true,\n    \"position\": true,\n    \"shadows\": true,\n    \"sizing\": true,\n    \"spacing\": true,\n    \"tooltips\": true,\n    \"theme\": true,\n    \"transforms\": true,\n    \"transitions\": true,\n    \"typography\": true,\n    \"z-index\": true,\n)",
       "scope": "default",
       "line": {
-        "start": 8,
-        "end": 31
+        "start": 31,
+        "end": 54
       }
     },
     "type": "Map",
@@ -789,8 +789,8 @@
   {
     "description": "Generates the utility classes when true; tokens and mixins work either way.\n",
     "commentRange": {
-      "start": 33,
-      "end": 34
+      "start": 56,
+      "end": 57
     },
     "context": {
       "type": "variable",
@@ -798,8 +798,8 @@
       "value": "false",
       "scope": "default",
       "line": {
-        "start": 35,
-        "end": 35
+        "start": 58,
+        "end": 58
       }
     },
     "type": "Boolean",
@@ -830,10 +830,10 @@
     ]
   },
   {
-    "description": "Emits the dark theme token blocks and the prefers-color-scheme fallback when true.\n",
+    "description": "Emits the dark theme when true: the dark token blocks, the prefers-color-scheme fallback, inverse sections and the dark high contrast block; false removes them all and the output of dark-mode.\n",
     "commentRange": {
-      "start": 37,
-      "end": 38
+      "start": 60,
+      "end": 61
     },
     "context": {
       "type": "variable",
@@ -841,8 +841,8 @@
       "value": "true",
       "scope": "default",
       "line": {
-        "start": 39,
-        "end": 39
+        "start": 62,
+        "end": 62
       }
     },
     "type": "Boolean",
@@ -865,8 +865,8 @@
           "name": "dark-mode",
           "code": "\n    @if config-flags.$enable-dark-mode {\n        $boundary: fn-tokens.theme-boundary();\n        @media not all and (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(false)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n        @media (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(true)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n    }\n",
           "line": {
-            "start": 49,
-            "end": 79
+            "start": 53,
+            "end": 83
           }
         }
       }
@@ -875,8 +875,8 @@
   {
     "description": "Emits the debugger overlay styles (.WovenUI-Debugger-Wrapper and its children) when true.\n",
     "commentRange": {
-      "start": 41,
-      "end": 42
+      "start": 64,
+      "end": 65
     },
     "context": {
       "type": "variable",
@@ -884,8 +884,8 @@
       "value": "false",
       "scope": "default",
       "line": {
-        "start": 43,
-        "end": 43
+        "start": 66,
+        "end": 66
       }
     },
     "type": "Boolean",
@@ -904,8 +904,8 @@
   {
     "description": "Unit that fix-units() adds to a unitless value.\n",
     "commentRange": {
-      "start": 45,
-      "end": 46
+      "start": 68,
+      "end": 69
     },
     "context": {
       "type": "variable",
@@ -913,8 +913,8 @@
       "value": "rem",
       "scope": "default",
       "line": {
-        "start": 47,
-        "end": 47
+        "start": 70,
+        "end": 70
       }
     },
     "type": "String",
@@ -933,8 +933,8 @@
   {
     "description": "Selector prefixed to every generated class rule; for example .app scopes every class under .app.\n",
     "commentRange": {
-      "start": 49,
-      "end": 50
+      "start": 72,
+      "end": 73
     },
     "context": {
       "type": "variable",
@@ -942,8 +942,8 @@
       "value": "\"\"",
       "scope": "default",
       "line": {
-        "start": 51,
-        "end": 51
+        "start": 74,
+        "end": 74
       }
     },
     "type": "String",
@@ -1920,14 +1920,14 @@
     },
     "usedBy": [
       {
-        "description": "Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger.\n\nThe theme already emits these under [data-theme=\"dark\"] and the prefers-color-scheme fallback; use this for a custom scope.\n",
+        "description": "Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger, and color-scheme: dark for native parts (scrollbars, date pickers).\n\nThe theme already emits these under [data-theme=\"dark\"] and the prefers-color-scheme fallback; use this for a custom scope.\n",
         "context": {
           "type": "mixin",
           "name": "dark-theme",
-          "code": "\n    @include -theme-tokens(config-theme.$dark-tokens, config-theme.$dark-tokens, \"$dark-theme\");\n",
+          "code": "\n    color-scheme: dark;\n\n    @include -theme-tokens(config-theme.$dark-tokens, config-theme.$dark-tokens, \"$dark-theme\");\n",
           "line": {
-            "start": 129,
-            "end": 131
+            "start": 131,
+            "end": 135
           }
         }
       }
@@ -8548,21 +8548,21 @@
     }
   },
   {
-    "description": "Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger.\n\nThe theme already emits these under [data-theme=\"dark\"] and the prefers-color-scheme fallback; use this for a custom scope.\n",
+    "description": "Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger, and color-scheme: dark for native parts (scrollbars, date pickers).\n\nThe theme already emits these under [data-theme=\"dark\"] and the prefers-color-scheme fallback; use this for a custom scope.\n",
     "commentRange": {
-      "start": 120,
-      "end": 128
+      "start": 122,
+      "end": 130
     },
     "context": {
       "type": "mixin",
       "name": "dark-theme",
-      "code": "\n    @include -theme-tokens(config-theme.$dark-tokens, config-theme.$dark-tokens, \"$dark-theme\");\n",
+      "code": "\n    color-scheme: dark;\n\n    @include -theme-tokens(config-theme.$dark-tokens, config-theme.$dark-tokens, \"$dark-theme\");\n",
       "line": {
-        "start": 129,
-        "end": 131
+        "start": 131,
+        "end": 135
       }
     },
-    "output": "--wu-* theme token declarations with the dark values (built-in defaults merged with $dark-theme)",
+    "output": "color-scheme: dark and the --wu-* theme token declarations with the dark values (built-in defaults merged with $dark-theme)",
     "example": [
       {
         "type": "scss",
@@ -8577,8 +8577,8 @@
           "name": "dark-mode",
           "code": "\n    @if config-flags.$enable-dark-mode {\n        $boundary: fn-tokens.theme-boundary();\n        @media not all and (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(false)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n        @media (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(true)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n    }\n",
           "line": {
-            "start": 49,
-            "end": 79
+            "start": 53,
+            "end": 83
           }
         },
         "group": [
@@ -8587,7 +8587,7 @@
       }
     ],
     "groupDescriptions": {
-      "themes": "CSS variables and utility classes for the theme tokens."
+      "themes": "CSS variables and utility classes for the theme tokens.\n\nEvery theme block also sets color-scheme (light or dark), so the native parts of its section (scrollbars, checkboxes, date pickers) match the theme, nested and inverse sections included."
     },
     "group": [
       "themes"
@@ -8607,16 +8607,16 @@
   {
     "description": "Wraps styles in a prefers-color-scheme: dark media query, following the OS setting only (data-theme is ignored).\n",
     "commentRange": {
-      "start": 21,
-      "end": 29
+      "start": 25,
+      "end": 33
     },
     "context": {
       "type": "mixin",
       "name": "prefers-dark",
       "code": "\n    @media (prefers-color-scheme: dark) {\n        @content;\n    }\n",
       "line": {
-        "start": 30,
-        "end": 34
+        "start": 34,
+        "end": 38
       }
     },
     "content": "Styles to apply when the OS prefers a dark color scheme",
@@ -8634,8 +8634,8 @@
           "name": "dark-mode",
           "code": "\n    @if config-flags.$enable-dark-mode {\n        $boundary: fn-tokens.theme-boundary();\n        @media not all and (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(false)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n        @media (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(true)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n    }\n",
           "line": {
-            "start": 49,
-            "end": 79
+            "start": 53,
+            "end": 83
           }
         },
         "group": [
@@ -8659,16 +8659,16 @@
   {
     "description": "Applies styles where the dark theme tokens resolve: on and under the elements a dark-valued theme block matches (data-theme=\"dark\", data-theme=\"inverse\" on a light page, a nested inverse section, and :root without data-theme when the OS is dark), stopping at a nested data-theme section that resolves light.\n\nUses CSS @scope (Chrome 118, Safari 17.4, Firefox 146); a browser without @scope ignores the dark-mode styles.\n",
     "commentRange": {
-      "start": 36,
-      "end": 48
+      "start": 40,
+      "end": 52
     },
     "context": {
       "type": "mixin",
       "name": "dark-mode",
       "code": "\n    @if config-flags.$enable-dark-mode {\n        $boundary: fn-tokens.theme-boundary();\n        @media not all and (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(false)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n        @media (prefers-color-scheme: dark) {\n            @scope (#{fn-tokens.dark-theme-roots(true)}) to (#{$boundary}) {\n                @if & {\n                    @at-root #{-scoped-selector(&)} {\n                        @content;\n                    }\n                } @else {\n                    :scope {\n                        @content;\n                    }\n                }\n            }\n        }\n    }\n",
       "line": {
-        "start": 49,
-        "end": 79
+        "start": 53,
+        "end": 83
       }
     },
     "content": "Styles to apply in dark mode",
@@ -8687,8 +8687,8 @@
           "name": "prefers-dark",
           "code": "\n    @media (prefers-color-scheme: dark) {\n        @content;\n    }\n",
           "line": {
-            "start": 30,
-            "end": 34
+            "start": 34,
+            "end": 38
           }
         },
         "group": [
@@ -8733,16 +8733,16 @@
   {
     "description": "Wraps styles in a prefers-reduced-motion: reduce media query.\n",
     "commentRange": {
-      "start": 81,
-      "end": 88
+      "start": 85,
+      "end": 92
     },
     "context": {
       "type": "mixin",
       "name": "reduced-motion",
       "code": "\n    @media (prefers-reduced-motion: reduce) {\n        @content;\n    }\n",
       "line": {
-        "start": 89,
-        "end": 93
+        "start": 93,
+        "end": 97
       }
     },
     "content": "Styles to apply when the user asks for reduced motion",
@@ -8768,16 +8768,16 @@
   {
     "description": "Wraps styles in a forced-colors: active media query (Windows high contrast and other forced color modes).\n",
     "commentRange": {
-      "start": 95,
-      "end": 102
+      "start": 99,
+      "end": 106
     },
     "context": {
       "type": "mixin",
       "name": "high-contrast",
       "code": "\n    @media (forced-colors: active) {\n        @content;\n    }\n",
       "line": {
-        "start": 103,
-        "end": 107
+        "start": 107,
+        "end": 111
       }
     },
     "content": "Styles to apply when the browser forces a limited color palette",
@@ -8785,6 +8785,69 @@
       {
         "type": "scss",
         "code": ".button {\n  @include high-contrast {\n    border: 1px solid ButtonText;\n  }\n}"
+      }
+    ],
+    "groupDescriptions": {
+      "accessibility": "Mixins for handling user preferences and accessibility."
+    },
+    "group": [
+      "accessibility"
+    ],
+    "access": "public",
+    "require": [],
+    "file": {
+      "path": "tools/_accessibility.scss",
+      "name": "_accessibility.scss"
+    }
+  },
+  {
+    "description": "Draws the focus ring: an outline in --wu-border-focus, --wu-border-focus-width wide.\n\nThe base styles of buttons and fields use it; include it in a :focus-visible rule or with the focus-visible state of apply().\n\nWith the theme feature off, the width and offset are the light theme values and the ring takes currentcolor. An unknown offset raises an error.\n",
+    "commentRange": {
+      "start": 123,
+      "end": 137
+    },
+    "context": {
+      "type": "mixin",
+      "name": "focus-ring",
+      "code": "\n    @if fn-flags.feature-flag-on(\"theme\") {\n        outline: -focus-token(\"border-focus-width\") solid -focus-token(\"border-focus\");\n    } @else {\n        outline: -focus-token(\"border-focus-width\") solid;\n    }\n    @if not $offset {\n        outline-offset: -focus-token(\"border-focus-offset\");\n    } @else {\n        outline-offset: fn-css-vars.scale-value(\"border-width\", $-border-width-map, $offset, px, $allow-negative: true, $percent: false, $label: \"focus-ring\");\n    }\n",
+      "line": {
+        "start": 138,
+        "end": 149
+      }
+    },
+    "parameter": [
+      {
+        "type": "Number|Length|String|Null",
+        "name": "offset",
+        "default": "null",
+        "description": "A $border-widths key (2 gives var(--wu-border-width-2)), a negated key (-2), a length, calc(), var() or a CSS-wide keyword; null gives --wu-border-focus-offset. A negative offset draws the ring inside the edge"
+      }
+    ],
+    "example": [
+      {
+        "type": "scss",
+        "code": ".card-link:focus-visible {\n  @include focus-ring;\n}"
+      },
+      {
+        "type": "scss",
+        "code": ".menu-item {\n  @include apply(focus-ring(-2) focus-visible); // inside a clipped container\n}"
+      }
+    ],
+    "see": [
+      {
+        "description": "Wraps styles in a forced-colors: active media query (Windows high contrast and other forced color modes).\n",
+        "context": {
+          "type": "mixin",
+          "name": "high-contrast",
+          "code": "\n    @media (forced-colors: active) {\n        @content;\n    }\n",
+          "line": {
+            "start": 107,
+            "end": 111
+          }
+        },
+        "group": [
+          "accessibility"
+        ]
       }
     ],
     "groupDescriptions": {
@@ -13245,7 +13308,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(); resolved like border-color()"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "output": "border-width, border-style: var(--wu-border-style), border-color and --wu-border-style; a zero width emits border-width only",
@@ -13368,7 +13431,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13457,7 +13520,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13546,7 +13609,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13635,7 +13698,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13724,7 +13787,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13813,7 +13876,7 @@
         "type": "String|Color|Null",
         "name": "color",
         "default": "null",
-        "description": "A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token"
+        "description": "A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token"
       }
     ],
     "example": [
@@ -13891,7 +13954,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -13994,7 +14057,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14058,7 +14121,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14122,7 +14185,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14186,7 +14249,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14250,7 +14313,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14320,7 +14383,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14390,7 +14453,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14460,7 +14523,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14530,7 +14593,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14594,7 +14657,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14658,7 +14721,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14728,7 +14791,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14798,7 +14861,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -14868,7 +14931,7 @@
         "type": "String|Length|Null",
         "name": "val",
         "default": "null",
-        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()"
+        "description": "A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius"
       }
     ],
     "example": [
@@ -15416,7 +15479,7 @@
       {
         "type": "String|Color",
         "name": "color-name",
-        "description": "A role (brand, danger), palette name (red), theme word (regular, muted, subtle, inverted, link, link-hover), color value or var()"
+        "description": "A role (brand, danger), palette name (red), theme word (regular, muted, subtle, inverted, link, link-hover), text on a role fill (on-brand), color value, inherit, currentcolor or var()"
       },
       {
         "type": "Number|Null",
@@ -23255,7 +23318,7 @@
       {
         "type": "Number|Percentage|String",
         "name": "value",
-        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
+        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
       }
     ],
     "example": [
@@ -23318,7 +23381,7 @@
       {
         "type": "Number|Percentage|String",
         "name": "value",
-        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
+        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
       }
     ],
     "example": [
@@ -23381,7 +23444,7 @@
       {
         "type": "Number|Percentage|String",
         "name": "value",
-        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
+        "description": "A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error"
       }
     ],
     "example": [
@@ -24934,7 +24997,7 @@
       {
         "type": "String|Length|Calculation",
         "name": "size",
-        "description": "Font size key, 0, a value with a unit, calc(), var() or a CSS font-size keyword"
+        "description": "A $font-sizes key, 0, a value with a unit, calc(), clamp(), var() or a CSS font-size keyword (small, larger, inherit)"
       }
     ],
     "example": [
@@ -25046,7 +25109,7 @@
       {
         "type": "String|Number",
         "name": "weight",
-        "description": "Font weight key (thin to black) or a number from 1 to 1000"
+        "description": "A $font-weights key or a number from 1 to 1000 (450 for a variable font)"
       }
     ],
     "example": [
@@ -25128,7 +25191,7 @@
       {
         "type": "String|List",
         "name": "value",
-        "description": "Font family key (sans, mono), or the families of a stack"
+        "description": "A $font-families key (sans, mono), or the families of a stack as separate arguments: quoted family names, family names, generic families (serif, monospace), -apple-system, a CSS-wide keyword or var()"
       }
     ],
     "example": [
@@ -25226,7 +25289,7 @@
       {
         "type": "String|Number|Length|Calculation",
         "name": "value",
-        "description": "Line height key, a number or length of 0 or more (also as a string), calc(), var() or a keyword"
+        "description": "A $line-heights key, a number or length of 0 or more (also as a string), calc(), var() or a keyword (normal, inherit)"
       }
     ],
     "example": [

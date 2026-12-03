@@ -1,6 +1,6 @@
 # WovenUI LLM Guide v2
 
-**For @wovenui/core 2.5 and later.**
+**For @wovenui/core 2.6 and later.**
 
 **Purpose**: Drop this file into a project so an AI assistant writes correct WovenUI 2.x code.
 **Source of truth**: `core/src/styles` (SCSS). When this guide and the source disagree, the source wins.

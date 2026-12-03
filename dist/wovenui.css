@@ -24,6 +24,9 @@
  */
 @layer reset, base, components;
 @layer reset {
+  [hidden]:not([hidden=until-found i]) {
+    display: none !important;
+  }
   *,
   ::before,
   ::after,
@@ -216,6 +219,7 @@
   input[type=reset]:focus-visible {
     outline: var(--wu-border-focus-width) solid var(--wu-border-focus);
     outline-offset: var(--wu-border-focus-offset);
+    box-shadow: inset 0 0 0 var(--wu-border-width-1) var(--wu-text-on-brand);
   }
   button:disabled,
   input[type=submit]:disabled,
@@ -241,7 +245,7 @@
   }
   :is(input:not([type]), input[type=text], input[type=tel], input[type=email], input[type=password], input[type=number], input[type=search], input[type=url], input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], textarea, select):focus-visible {
     outline: var(--wu-border-focus-width) solid var(--wu-border-focus);
-    outline-offset: 0;
+    outline-offset: var(--wu-border-width-0);
   }
   :is(input:not([type]), input[type=text], input[type=tel], input[type=email], input[type=password], input[type=number], input[type=search], input[type=url], input[type=date], input[type=time], input[type=datetime-local], input[type=month], input[type=week], textarea, select):is([aria-invalid=true], :user-invalid) {
     border-color: var(--wu-danger);
@@ -39182,6 +39186,7 @@
 }
 
 :root, [data-theme=light] {
+  color-scheme: light;
   --wu-bg-base: #fbfafc;
   --wu-bg-surface: #fff;
   --wu-bg-alternate: var(--wu-gray-100);
@@ -39201,7 +39206,7 @@
   --wu-border-control-hover: rgba(0, 0, 0, 0.6);
   --wu-border-focus: var(--wu-brand-600);
   --wu-border-focus-width: 2px;
-  --wu-border-focus-offset: 2px;
+  --wu-border-focus-offset: 0px;
   --wu-brand: var(--wu-brand-600);
   --wu-brand-hover: var(--wu-brand-700);
   --wu-brand-active: var(--wu-brand-800);
@@ -39270,6 +39275,7 @@
 }
 
 [data-theme=dark], [data-theme=inverse] {
+  color-scheme: dark;
   --wu-bg-base: #1a1a1a;
   --wu-bg-surface: #2e2e2e;
   --wu-bg-alternate: #242424;
@@ -39289,7 +39295,7 @@
   --wu-border-control-hover: rgba(255, 255, 255, 0.6);
   --wu-border-focus: var(--wu-brand-400);
   --wu-border-focus-width: 2px;
-  --wu-border-focus-offset: 2px;
+  --wu-border-focus-offset: 0px;
   --wu-brand: var(--wu-brand-400);
   --wu-brand-hover: var(--wu-brand-300);
   --wu-brand-active: var(--wu-brand-200);
@@ -39358,6 +39364,7 @@
 }
 
 [data-theme=dark] [data-theme=inverse], [data-theme=inverse] [data-theme=inverse] {
+  color-scheme: light;
   --wu-bg-base: #fbfafc;
   --wu-bg-surface: #fff;
   --wu-bg-alternate: var(--wu-gray-100);
@@ -39377,7 +39384,7 @@
   --wu-border-control-hover: rgba(0, 0, 0, 0.6);
   --wu-border-focus: var(--wu-brand-600);
   --wu-border-focus-width: 2px;
-  --wu-border-focus-offset: 2px;
+  --wu-border-focus-offset: 0px;
   --wu-brand: var(--wu-brand-600);
   --wu-brand-hover: var(--wu-brand-700);
   --wu-brand-active: var(--wu-brand-800);
@@ -39446,6 +39453,7 @@
 }
 
 [data-theme=dark] [data-theme=inverse] [data-theme=inverse] {
+  color-scheme: dark;
   --wu-bg-base: #1a1a1a;
   --wu-bg-surface: #2e2e2e;
   --wu-bg-alternate: #242424;
@@ -39465,7 +39473,7 @@
   --wu-border-control-hover: rgba(255, 255, 255, 0.6);
   --wu-border-focus: var(--wu-brand-400);
   --wu-border-focus-width: 2px;
-  --wu-border-focus-offset: 2px;
+  --wu-border-focus-offset: 0px;
   --wu-brand: var(--wu-brand-400);
   --wu-brand-hover: var(--wu-brand-300);
   --wu-brand-active: var(--wu-brand-200);
@@ -39535,6 +39543,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    color-scheme: dark;
     --wu-bg-base: #1a1a1a;
     --wu-bg-surface: #2e2e2e;
     --wu-bg-alternate: #242424;
@@ -39554,7 +39563,7 @@
     --wu-border-control-hover: rgba(255, 255, 255, 0.6);
     --wu-border-focus: var(--wu-brand-400);
     --wu-border-focus-width: 2px;
-    --wu-border-focus-offset: 2px;
+    --wu-border-focus-offset: 0px;
     --wu-brand: var(--wu-brand-400);
     --wu-brand-hover: var(--wu-brand-300);
     --wu-brand-active: var(--wu-brand-200);
@@ -39622,6 +39631,7 @@
     --wu-tooltip--Color: var(--wu-text-inverted);
   }
   :root:not([data-theme]) [data-theme=inverse] {
+    color-scheme: light;
     --wu-bg-base: #fbfafc;
     --wu-bg-surface: #fff;
     --wu-bg-alternate: var(--wu-gray-100);
@@ -39641,7 +39651,7 @@
     --wu-border-control-hover: rgba(0, 0, 0, 0.6);
     --wu-border-focus: var(--wu-brand-600);
     --wu-border-focus-width: 2px;
-    --wu-border-focus-offset: 2px;
+    --wu-border-focus-offset: 0px;
     --wu-brand: var(--wu-brand-600);
     --wu-brand-hover: var(--wu-brand-700);
     --wu-brand-active: var(--wu-brand-800);
@@ -39709,6 +39719,7 @@
     --wu-tooltip--Color: var(--wu-text-inverted);
   }
   :root:not([data-theme]) [data-theme=inverse] [data-theme=inverse] {
+    color-scheme: dark;
     --wu-bg-base: #1a1a1a;
     --wu-bg-surface: #2e2e2e;
     --wu-bg-alternate: #242424;
@@ -39728,7 +39739,7 @@
     --wu-border-control-hover: rgba(255, 255, 255, 0.6);
     --wu-border-focus: var(--wu-brand-400);
     --wu-border-focus-width: 2px;
-    --wu-border-focus-offset: 2px;
+    --wu-border-focus-offset: 0px;
     --wu-brand: var(--wu-brand-400);
     --wu-brand-hover: var(--wu-brand-300);
     --wu-brand-active: var(--wu-brand-200);
