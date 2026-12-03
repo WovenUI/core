@@ -661,6 +661,126 @@ function run() {
     );
 
     check(
+        'hidden attribute: hidden in the reset layer with !important, hidden="until-found" excepted, whatever the flags',
+        () => {
+            for (const config of [
+                '$feature-flags: ("base": false, "theme": false)',
+                '$parent-selector: ".app", $generate-utility-classes: true',
+            ]) {
+                expectIncludes(
+                    compileWith(config),
+                    '@layer reset, base, components;\n@layer reset {\n  [hidden]:not([hidden=until-found i]) {\n    display: none !important;\n  }',
+                    config
+                );
+            }
+        }
+    );
+
+    check(
+        'focus ring: base buttons keep a line in text-on-brand inside the ring, fields stay at 0, $parent-selector scopes both',
+        () => {
+            const ring = `outline: var(${P}border-focus-width) solid var(${P}border-focus);`;
+            const css = compileWith('$parent-selector: ".app"');
+            expectIncludes(
+                css,
+                `.app input[type=reset]:focus-visible {\n    ${ring}\n    outline-offset: var(${P}border-focus-offset);\n    box-shadow: inset 0 0 0 var(${P}border-width-1) var(${P}text-on-brand);\n  }`,
+                'buttons'
+            );
+            expectIncludes(
+                css,
+                `textarea, select):focus-visible {\n    ${ring}\n    outline-offset: var(${P}border-width-0);\n  }`,
+                'fields'
+            );
+            const { light, dark } = themeBlocks(
+                compileWith('$enable-dark-mode: true')
+            );
+            for (const theme of [light, dark]) {
+                if (theme['border-focus-offset'] !== '0px') {
+                    fail(`default offset: ${theme['border-focus-offset']}`);
+                }
+            }
+            const custom = themeBlocks(
+                compileWith(
+                    '$light-theme: ("border-focus-offset": 3px), $dark-theme: ("border-focus-offset": 4px)'
+                )
+            );
+            if (
+                custom.light['border-focus-offset'] !== '3px' ||
+                custom.dark['border-focus-offset'] !== '4px'
+            ) {
+                fail('custom offsets are not emitted');
+            }
+        }
+    );
+
+    check(
+        'focus ring with the theme flag off: light theme width and offset, currentcolor, no line',
+        () => {
+            const css = compileWith(
+                '$feature-flags: ("theme": false), $light-theme: ("border-focus-offset": 3px)',
+                '.x { @include nu.focus-ring; }\n.y { @include nu.focus-ring(-2); }'
+            );
+            expectIncludes(
+                css,
+                '.x {\n  outline: 2px solid;\n  outline-offset: 3px;\n}',
+                'direct'
+            );
+            expectIncludes(
+                css,
+                '.y {\n  outline: 2px solid;\n  outline-offset: calc(-1 * 2px);\n}',
+                'negated key'
+            );
+            expectExcludes(css, 'inset 0 0 0', 'base buttons');
+        }
+    );
+
+    check(
+        'color-scheme: every theme block and dark-theme set it, light only without dark mode, none with the theme off',
+        () => {
+            // Theme blocks by selector, with the bg-base that tells light from dark
+            const blocks = (css) =>
+                [
+                    ...css.matchAll(
+                        /([^{};]+)\{\s*color-scheme: (\w+);([^}]*)/g
+                    ),
+                ].map((match) => [
+                    match[1].trim(),
+                    match[2],
+                    match[3].match(new RegExp(`${P}bg-base: ([^;]+);`))?.[1],
+                ]);
+            const css = compileWith(
+                `${HC_MAPS}, $parent-selector: ".app"`,
+                '.x { @include nu.dark-theme; }'
+            );
+            const found = blocks(css);
+            const { light, dark } = themeBlocks(
+                compileWith('$enable-dark-mode: true')
+            );
+            if (found.length !== 8) {
+                fail(`expected 8 blocks, found ${found.length}`);
+            }
+            for (const [selector, scheme, base] of found) {
+                const theme = scheme === 'dark' ? dark : light;
+                if (base !== theme['bg-base']) {
+                    fail(`${selector}: ${scheme} with bg-base ${base}`);
+                }
+            }
+            const noDark = blocks(compileWith('$enable-dark-mode: false'));
+            if (noDark.length !== 1 || noDark[0][1] !== 'light') {
+                fail(`no dark mode: ${JSON.stringify(noDark)}`);
+            }
+            expectExcludes(
+                compileWith('$feature-flags: ("theme": false)'),
+                'color-scheme:',
+                'theme off'
+            );
+            for (const text of [`${P}color-scheme`, '.color-scheme']) {
+                expectExcludes(css, text, 'not a token');
+            }
+        }
+    );
+
+    check(
         'theme flag off: no tokens, token() errors, has-token() is false',
         () => {
             const css = compileWith(
@@ -1304,7 +1424,11 @@ function run() {
         () => {
             const css = compileWith('$generate-utility-classes: true');
             expectIncludes(css, '\n.hidden {\n  display: none;\n}', '.hidden');
-            expectExcludes(css, 'display: none !important', '.hidden');
+            expectExcludes(
+                css,
+                '.hidden {\n  display: none !important',
+                '.hidden'
+            );
             expectIncludes(
                 css,
                 '.hidden\\@md {\n    display: none;\n  }',

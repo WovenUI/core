@@ -2,6 +2,8 @@
 //// @group themes
 //// CSS variables and utility classes for the theme tokens.
 ////
+//// Every theme block also sets color-scheme (light or dark), so the native parts of its section (scrollbars, checkboxes, date pickers) match the theme, nested and inverse sections included.
+////
 
 @use "sass:map";
 @use "sass:meta";
@@ -117,16 +119,18 @@ $-theme-declarations: ();
     @return $declarations;
 }
 
-/// Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger.
+/// Emits the dark theme token custom properties (--wu-*), including computed text-on-{role} and the error aliases of danger, and color-scheme: dark for native parts (scrollbars, date pickers).
 ///
 /// The theme already emits these under [data-theme="dark"] and the prefers-color-scheme fallback; use this for a custom scope.
-/// @output --wu-* theme token declarations with the dark values (built-in defaults merged with $dark-theme)
+/// @output color-scheme: dark and the --wu-* theme token declarations with the dark values (built-in defaults merged with $dark-theme)
 /// @example scss
 ///   .dark-preview {
 ///     @include dark-theme;
 ///   }
 /// @see {mixin} dark-mode
 @mixin dark-theme {
+    color-scheme: dark;
+
     @include -theme-tokens(config-theme.$dark-tokens, config-theme.$dark-tokens, "$dark-theme");
 }
 
@@ -205,6 +209,9 @@ $-high-contrast-dark-context: map.merge(config-theme.$dark-tokens, config-theme.
         $tokens: -high-contrast-tokens(config-theme.$high-contrast-dark, config-theme.$high-contrast-light, config-theme.$dark-tokens);
         @include -theme-tokens($tokens, $-high-contrast-dark-context, "$high-contrast-dark");
     } @else if $theme == light {
+        // Native parts (scrollbars, date pickers) follow the theme
+        color-scheme: light;
+
         @include -theme-tokens(config-theme.$light-tokens, config-theme.$light-tokens, "$light-theme");
     } @else {
         @include dark-theme;

@@ -162,6 +162,17 @@ const LOAD_STYLES = [
 
 // [mixin call with a raw value, text the rule must contain]: the same rule through every load style
 const RAW_VALUES = [
+    [
+        'focus-ring',
+        `outline: var(${P}border-focus-width) solid var(${P}border-focus);\n  outline-offset: var(${P}border-focus-offset);`,
+    ],
+    ['focus-ring(0)', `outline-offset: var(${P}border-width-0);`],
+    ['focus-ring(2)', `outline-offset: var(${P}border-width-2);`],
+    ['focus-ring(-2)', `outline-offset: calc(-1 * var(${P}border-width-2));`],
+    ['focus-ring(-3px)', 'outline-offset: -3px;'],
+    ['focus-ring("3px")', 'outline-offset: 3px;'],
+    ['focus-ring(var(--o))', 'outline-offset: var(--o);'],
+    ['focus-ring(calc(-1 * var(--o)))', 'outline-offset: calc(-1 * var(--o));'],
     ['font-size(12px)', 'font-size: 12px'],
     ['font-size(1.5rem)', 'font-size: 1.5rem'],
     ['font-size(120%)', 'font-size: 120%'],
@@ -792,6 +803,21 @@ const EXPECTED_ERRORS = [
         'border(50%)',
         '@include apply(border(50%));',
         'border: unknown value 50%',
+    ],
+    [
+        'focus-ring(3)',
+        '@include focus-ring(3);',
+        'focus-ring: 3 is not a configured key. Valid keys: 0, 1, 2, 4, 8',
+    ],
+    [
+        'focus-ring(50%)',
+        '@include apply(focus-ring(50%));',
+        'focus-ring: unknown value 50%',
+    ],
+    [
+        'focus-ring(inset)',
+        '@include apply(focus-ring(inset));',
+        'focus-ring: unknown value inset',
     ],
     [
         'border-top(3) names its mixin',
@@ -1652,6 +1678,19 @@ function run() {
             [
                 'p(4) md, m(4) md, flex hover md, mt(2) hover md, hide focus lg, m(2) lg, bg(brand)',
                 'bg(brand), m(2) lg, hide focus lg, p(4) md, flex hover md, m(4) md, mt(2) hover md',
+            ],
+        ],
+        // A mixin with a child rule (gap) keeps one parent rule per group, child rule after it
+        [
+            `.t {\n  padding: var(${P}space-4);\n  gap: var(${P}space-2);\n}\n.t > * {\n  ${P}gap: var(${P}space-2);\n}`,
+            ['gap(2), p(4)', 'p(4), gap(2)'],
+        ],
+        [
+            `@media (min-width: 640px) {\n  .t:hover {\n    box-shadow: var(${P}shadow-md);\n    gap: var(${P}space-4);\n  }\n` +
+                `  .t:hover > * {\n    ${P}gap: var(${P}space-4);\n  }\n}`,
+            [
+                'gap(4) sm hover, shadow(md) hover sm',
+                'shadow(md) hover sm, gap(4) sm hover',
             ],
         ],
     ];

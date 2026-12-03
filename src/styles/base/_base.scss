@@ -14,6 +14,7 @@
 @use "../functions/css-vars" as fn-css-vars;
 @use "../functions/feature-flags" as fn-flags;
 @use "../functions/tokens" as fn-tokens;
+@use "../tools/accessibility" as a11y;
 
 // Theme token; null when the theme feature is off (no tokens emitted), so the declaration is dropped
 @function -token($name) {
@@ -71,12 +72,6 @@ $-invalid-border: "border-control";
 
 @if fn-tokens.has-token("danger") {
     $-invalid-border: "danger";
-}
-
-// Focus ring: buttons keep the offset ring, form fields pass 0 so the edge turns the focus color
-@mixin -focus-ring($offset: -token("border-focus-offset")) {
-    outline: -token("border-focus-width") solid -token("border-focus");
-    outline-offset: $offset;
 }
 
 // CSS output of this module; index.scss includes it, the mixins entry does not
@@ -176,7 +171,12 @@ $-invalid-border: "border-control";
                 }
 
                 &:focus-visible {
-                    @include -focus-ring;
+                    @include a11y.focus-ring;
+
+                    // Thin line inside the ring, so it reads apart from the fill; a shadow keeps the button size
+                    @if fn-flags.feature-flag-on("theme") {
+                        box-shadow: inset 0 0 0 -scale-var("border-width", $-border-width-map, 1) -token("text-on-brand");
+                    }
                 }
 
                 &:disabled {
@@ -205,7 +205,7 @@ $-invalid-border: "border-control";
                 }
 
                 &:focus-visible {
-                    @include -focus-ring(0);
+                    @include a11y.focus-ring(0); // The edge turns the focus color
                 }
 
                 &:is([aria-invalid="true"], :user-invalid) {
@@ -306,6 +306,7 @@ $-invalid-border: "border-control";
                 border: 0 !important;
             }
 
+            // Code
             #{config-flags.$parent-selector} code,
             #{config-flags.$parent-selector} pre,
             #{config-flags.$parent-selector} kbd,

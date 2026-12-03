@@ -71,6 +71,7 @@
     "^dark-mode$": "() => mixin.name",
     "^reduced-motion$": "() => mixin.name",
     "^high-contrast$": "() => mixin.name",
+    "^focus-ring-(\\w+)$": "(match) => `${mixin.name}(${match[1]})`",
     "^container-up-(\\w+)$": "(match) => `${mixin.name}(${match[1]})`",
     "^container-up-(\\w+)-(\\w+)$": "(match) => `${mixin.name}(match[1], match[2])`",
     "^container-down-(\\w+)$": "(match) => `${mixin.name}(${match[1]})`",

@@ -7,6 +7,12 @@
     @layer reset, base, components;
 
     @layer reset {
+        // The hidden attribute wins over any display. !important in the first layer outranks every layer and unlayered
+        // rules, even their !important; hidden="until-found" keeps its box so find in page can reveal it
+        [hidden]:not([hidden="until-found" i]) {
+            display: none !important;
+        }
+
         // Box sizing rules
         *,
         ::before,
@@ -134,8 +140,8 @@
             scroll-margin-block: 5ex;
         }
 
-        // Remove all animations and transitions for people that prefer not to see them (WCAG 2.3.3), hand-written ones
-        // included. Restore an essential animation with !important inside @layer reset
+        // Every animation and transition is cut to almost zero for people who prefer reduced motion (WCAG 2.3.3),
+        // hand-written ones included. An !important inside @layer reset restores an essential animation
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,

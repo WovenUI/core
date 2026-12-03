@@ -63,7 +63,7 @@ Focus ring, applied through `outline-color`, `outline-width` and `outline-offset
 | --- | --- | --- | --- |
 | `--wu-border-focus` | `--wu-brand-600` (`#006be0`) | `--wu-brand-400` (`#5ca0ff`) | theme (flips) |
 | `--wu-border-focus-width` | `2px` | `2px` | theme (flips) |
-| `--wu-border-focus-offset` | `2px` | `2px` | theme (flips) |
+| `--wu-border-focus-offset` | `0px` | `0px` | theme (flips) |
 
 ## Brand
 

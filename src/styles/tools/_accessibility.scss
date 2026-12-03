@@ -4,8 +4,12 @@
 ////
 
 @use "../config/feature-flags" as config-flags;
+@use "../config/theme-validation" as config-theme;
 @use "sass:list";
+@use "sass:map";
 @use "sass:selector";
+@use "../functions/css-vars" as fn-css-vars;
+@use "../functions/feature-flags" as fn-flags;
 @use "../functions/tokens" as fn-tokens;
 
 // Unify keeps a pseudo-element last, where appending :scope would not
@@ -103,5 +107,43 @@
 @mixin high-contrast {
     @media (forced-colors: active) {
         @content;
+    }
+}
+
+$-border-width-map: fn-tokens.border-width-map();
+
+// Focus token, or its light theme value when the theme feature is off (no tokens emitted)
+@function -focus-token($name) {
+    @if fn-flags.feature-flag-on("theme") {
+        @return fn-tokens.token($name);
+    }
+    @return config-theme.theme-value(map.get(config-theme.$light-tokens, $name));
+}
+
+/// Draws the focus ring: an outline in --wu-border-focus, --wu-border-focus-width wide.
+///
+/// The base styles of buttons and fields use it; include it in a :focus-visible rule or with the focus-visible state of apply().
+///
+/// With the theme feature off, the width and offset are the light theme values and the ring takes currentcolor. An unknown offset raises an error.
+/// @param {Number|Length|String|Null} $offset [null] - A $border-widths key (2 gives var(--wu-border-width-2)), a negated key (-2), a length, calc(), var() or a CSS-wide keyword; null gives --wu-border-focus-offset. A negative offset draws the ring inside the edge
+/// @example scss
+///   .card-link:focus-visible {
+///     @include focus-ring;
+///   }
+/// @example scss
+///   .menu-item {
+///     @include apply(focus-ring(-2) focus-visible); // inside a clipped container
+///   }
+/// @see {mixin} high-contrast
+@mixin focus-ring($offset: null) {
+    @if fn-flags.feature-flag-on("theme") {
+        outline: -focus-token("border-focus-width") solid -focus-token("border-focus");
+    } @else {
+        outline: -focus-token("border-focus-width") solid;
+    }
+    @if not $offset {
+        outline-offset: -focus-token("border-focus-offset");
+    } @else {
+        outline-offset: fn-css-vars.scale-value("border-width", $-border-width-map, $offset, px, $allow-negative: true, $percent: false, $label: "focus-ring");
     }
 }

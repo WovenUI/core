@@ -187,7 +187,7 @@ $-light-fixed: (
     "border-control-hover": rgb(0 0 0 / 60%),
     "border-focus": brand 600,
     "border-focus-width": 2px,
-    "border-focus-offset": 2px,
+    "border-focus-offset": 0px,
 );
 
 $-light-defaults: map.merge($-light-fixed, -role-hue-tokens($-light-steps));
@@ -232,7 +232,7 @@ $-dark-fixed: (
     "border-control-hover": rgb(255 255 255 / 60%),
     "border-focus": brand 400,
     "border-focus-width": 2px,
-    "border-focus-offset": 2px,
+    "border-focus-offset": 0px,
 );
 
 // Dark role and hue tokens; the light ones have the same keys
