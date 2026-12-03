@@ -119,7 +119,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// A unitless width that is not a key, such as 3, raises an error; an unknown style raises an error.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(); resolved like border-color()
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @output border-width, border-style: var(--wu-border-style), border-color and --wu-border-style; a zero width emits border-width only
 /// @example scss
 ///   .card {
@@ -178,7 +178,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the top side in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-top(1);
@@ -196,7 +196,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the right side (physical) in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-right(1);
@@ -214,7 +214,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the bottom side in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-bottom(1);
@@ -232,7 +232,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the left side (physical) in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-left(1);
@@ -250,7 +250,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the inline start side (left in LTR, right in RTL) in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-start(1);
@@ -268,7 +268,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Draws a border on the inline end side (right in LTR, left in RTL) in the border-regular color unless a color is given.
 /// @param {Number|Length} $val - A $border-widths key (0, 1, 2, 4, 8) giving var(--wu-border-width-*), or a length such as 3px
 /// @param {String} $style [solid] - solid, dashed, dotted, double, none, a CSS-wide keyword or var(); written to --wu-border-style
-/// @param {String|Color|Null} $color [null] - A role, palette name, theme word, color value or var(), resolved like border-color(); null gives the border-regular token
+/// @param {String|Color|Null} $color [null] - A role, palette name, theme word (regular, strong, control, control-hover, focus), color value or var(), resolved like border-color(); null gives the border-regular token
 /// @example scss
 ///   .item {
 ///     @include border-end(1);
@@ -286,7 +286,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 /// Rounds all corners with a $border-radii key (md when omitted) or a raw length.
 ///
 /// A unitless number that is not a key, such as 4, raises an error.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .card {
 ///     @include rounded; // border-radius: var(--wu-radius-md)
@@ -303,7 +303,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the top left and top right corners with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-t(lg);
@@ -317,7 +317,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the top right and bottom right corners (physical) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-r(lg);
@@ -331,7 +331,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the bottom left and bottom right corners with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-b(lg);
@@ -345,7 +345,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the top left and bottom left corners (physical) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-l(lg);
@@ -359,7 +359,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the top left corner with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-tl(lg);
@@ -373,7 +373,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the top right corner with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-tr(lg);
@@ -387,7 +387,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the bottom right corner with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-br(lg);
@@ -401,7 +401,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the bottom left corner with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-bl(lg);
@@ -415,7 +415,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds both inline start corners (border-start-start-radius and border-end-start-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-s(lg);
@@ -429,7 +429,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds both inline end corners (border-start-end-radius and border-end-end-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-e(lg);
@@ -443,7 +443,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the block start, inline start corner (border-start-start-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-ss(lg);
@@ -455,7 +455,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the block start, inline end corner (border-start-end-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-se(lg);
@@ -467,7 +467,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the block end, inline start corner (border-end-start-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-es(lg);
@@ -479,7 +479,7 @@ $-radius-tokens: fn-css-vars.key-tokens("radius", config-border.$border-radii);
 }
 
 /// Rounds the block end, inline end corner (border-end-end-radius) with a $border-radii key (md when omitted) or a raw length.
-/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var()
+/// @param {String|Length|Null} $val [null] - A $border-radii key (xs, sm, md, lg, xl, 2xl, full, none), a length, calc() or var(); null gives the md radius
 /// @example scss
 ///   .tab {
 ///     @include rounded-ee(lg);

@@ -292,7 +292,7 @@ $-color-functions: (
 /// Sets color from a role, palette name, theme word or color, emitting the matching var(--wu-text-*) token.
 ///
 /// text-color(brand) gives var(--wu-text-brand) and text-color(red) the theme aware var(--wu-text-red); with a shade the token is var(--wu-{name}-{stop}).
-/// @param {String|Color} $color-name - A role (brand, danger), palette name (red), theme word (regular, muted, subtle, inverted, link, link-hover), color value or var()
+/// @param {String|Color} $color-name - A role (brand, danger), palette name (red), theme word (regular, muted, subtle, inverted, link, link-hover), text on a role fill (on-brand), color value, inherit, currentcolor or var()
 /// @param {Number|Null} $shade [null] - A shade stop (50, 100 to 900, 950) for a role or palette name, giving the fixed palette token
 /// @example scss
 ///   .caption {

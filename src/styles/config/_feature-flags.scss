@@ -4,6 +4,29 @@
 ////
 
 /// Feature flags: feature name to boolean; a flag set to false removes that feature's classes (theme also removes all tokens, base removes the base layer), and a feature missing from the map counts as on.
+///
+/// - alignments: Vertical alignment classes (`align-top`, `align-middle`)
+/// - animations: Animation classes (`animate-spin`, `hover-ready`)
+/// - backdrops: Backdrop filter classes
+/// - base: Base element styles and `.sr-only`; needs no utility classes
+/// - borders: Border width, color, style and radius classes
+/// - container: `.container`, `.container.flex`, `.container.grid`
+/// - container-queries: Query container classes (`container-inline-size`, `container-sidebar`)
+/// - cursors: Cursor classes
+/// - displays: Display, visibility, overflow and truncation classes; not `.flex` or `.grid`
+/// - flex: `.flex`, `.flex.inline`, `.flex@{breakpoint}` and every flex modifier and child class
+/// - grid: `.grid`, `.grid.inline`, `.grid@{breakpoint}`, every grid modifier and the span classes
+/// - opacity: Opacity classes
+/// - position: Position, offset and inset classes
+/// - shadows: Shadow classes
+/// - sizing: Width, height, minimum and maximum size classes
+/// - spacing: Padding, margin, gap and space classes
+/// - theme: All tokens and the color classes
+/// - tooltips: Tooltip styles
+/// - transforms: Transform classes
+/// - transitions: Transition, duration, easing and delay classes
+/// - typography: Font size, weight, line height, tracking, alignment, case, decoration and wrapping classes
+/// - z-index: Z-index classes
 /// @type Map
 $feature-flags: (
     "alignments": true,
@@ -34,7 +57,7 @@ $feature-flags: (
 /// @type Boolean
 $generate-utility-classes: false !default;
 
-/// Emits the dark theme token blocks and the prefers-color-scheme fallback when true.
+/// Emits the dark theme when true: the dark token blocks, the prefers-color-scheme fallback, inverse sections and the dark high contrast block; false removes them all and the output of dark-mode.
 /// @type Boolean
 $enable-dark-mode: true !default;
 

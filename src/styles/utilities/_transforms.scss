@@ -266,7 +266,7 @@ $scale-values: (
 /// Scales the element horizontally by setting --wu-scale-x and writing the combined transform.
 ///
 /// Keys win over factors, so scale(100) is 1 and scale(50) is 0.5.
-/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
+/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
 /// @example scss
 ///   .thumb {
 ///     @include scale-x(110);
@@ -280,7 +280,7 @@ $scale-values: (
 /// Scales the element vertically by setting --wu-scale-y and writing the combined transform.
 ///
 /// Keys win over factors, so scale(100) is 1 and scale(50) is 0.5.
-/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
+/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
 /// @example scss
 ///   .thumb {
 ///     @include scale-y(1.5);
@@ -294,7 +294,7 @@ $scale-values: (
 /// Scales the element on both axes by setting --wu-scale-x and --wu-scale-y and writing the combined transform.
 ///
 /// Keys win over factors, so scale(100) is 1 and scale(50) is 0.5.
-/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5) a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
+/// @param {Number|Percentage|String} $value - A $scale-values key (0, 50, 75, 90, 95, 100, 105, 110, 125, 150; 150 gives 1.5), a factor such as 1.5, a percentage, calc() or var(); any other word raises an error
 /// @example scss
 ///   .thumb {
 ///     @include scale(105);

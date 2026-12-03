@@ -60,7 +60,7 @@ $-font-size-keywords: (xx-small, x-small, small, medium, large, x-large, xx-larg
 }
 
 /// Sets font-size from a $font-sizes key (lg gives var(--wu-font-size-lg)) or a raw value; an unknown key or unitless number raises an error.
-/// @param {String|Length|Calculation} $size - Font size key, 0, a value with a unit, calc(), var() or a CSS font-size keyword
+/// @param {String|Length|Calculation} $size - A $font-sizes key, 0, a value with a unit, calc(), clamp(), var() or a CSS font-size keyword (small, larger, inherit)
 /// @example scss
 ///   .title {
 ///     @include font-size(lg); // font-size: var(--wu-font-size-lg)
@@ -115,7 +115,7 @@ $-font-size-cache: ();
 }
 
 /// Sets font-weight from a $font-weights key (bold gives var(--wu-font-weight-bold)) or a unitless number from 1 to 1000; anything else raises an error.
-/// @param {String|Number} $weight - Font weight key (thin to black) or a number from 1 to 1000
+/// @param {String|Number} $weight - A $font-weights key or a number from 1 to 1000 (450 for a variable font)
 /// @example scss
 ///   .label {
 ///     @include font(semibold); // font-weight: var(--wu-font-weight-semibold)
@@ -165,7 +165,7 @@ $-font-family-keywords: (serif, sans-serif, monospace, cursive, fantasy, system-
 /// Sets font-family from a $font-families key (mono gives var(--wu-font-family-mono)) or a font stack; an unknown word raises an error.
 ///
 /// A stack is written as separate arguments, like CSS: font-family("SF Mono", Menlo, monospace). One value may also be a quoted family name ("Inter"), a family name of several words, a generic family (serif), -apple-system, a CSS-wide keyword or var(). A single bare word is a key first. Bare generic families, -apple-system and CSS-wide keywords match in any case and are emitted lowercase and unquoted (Serif gives serif); every other family name is emitted quoted ("SF Mono", "Menlo"). A quoted string is always a family name, as in CSS: "serif" and "mono" stay quoted names. With the theme feature flag off, a key gives the stack itself.
-/// @param {String|List} $value - Font family key (sans, mono), or the families of a stack
+/// @param {String|List} $value - A $font-families key (sans, mono), or the families of a stack as separate arguments: quoted family names, family names, generic families (serif, monospace), -apple-system, a CSS-wide keyword or var()
 /// @example scss
 ///   .snippet {
 ///     @include font-family(mono); // font-family: var(--wu-font-family-mono)
@@ -322,7 +322,7 @@ $-font-family-keywords: (serif, sans-serif, monospace, cursive, fantasy, system-
 $-line-height-keywords: ("normal", "inherit", "initial", "unset", "revert", "revert-layer");
 
 /// Sets line-height from a $line-heights key (tight gives var(--wu-line-height-tight)) or a raw value; negative or unknown values raise an error.
-/// @param {String|Number|Length|Calculation} $value - Line height key, a number or length of 0 or more (also as a string), calc(), var() or a keyword
+/// @param {String|Number|Length|Calculation} $value - A $line-heights key, a number or length of 0 or more (also as a string), calc(), var() or a keyword (normal, inherit)
 /// @example scss
 ///   .body {
 ///     @include leading(relaxed); // line-height: var(--wu-line-height-relaxed)
