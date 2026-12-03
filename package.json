@@ -48,7 +48,7 @@
     "build:sassdoc": "node scripts/sassdoc-json.mjs",
     "build": "npm run build:scss && npm run build:minify && npm run build:sassdoc",
     "dev": "sass src/styles/index.scss:dist/wovenui.css --watch",
-    "test": "node test/contrast.mjs && node test/tokens.mjs && node test/mixins.mjs && node test/config.mjs && node test/docblocks.mjs && node test/mixins-map-sync.mjs && node scripts/generate-scales.mjs --check && node test/size.mjs && node scripts/token-reference.mjs --check",
+    "test": "node test/contrast.mjs && node test/tokens.mjs && node test/mixins.mjs && node test/config.mjs && node test/docblocks.mjs && node test/llms.mjs && node test/mixins-map-sync.mjs && node scripts/generate-scales.mjs --check && node test/size.mjs && node scripts/token-reference.mjs --check",
     "test:perf": "node test/perf.mjs",
     "test:all": "npm run test && npm run test:perf",
     "docs:tokens": "node scripts/token-reference.mjs",

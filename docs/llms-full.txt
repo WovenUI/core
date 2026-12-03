@@ -1,6 +1,6 @@
 # WovenUI LLM Guide v2
 
-**For @wovenui/core 2.2 and later.**
+**For @wovenui/core 2.5 and later.**
 
 **Purpose**: Drop this file into a project so an AI assistant writes correct WovenUI 2.x code.
 **Source of truth**: `core/src/styles` (SCSS). When this guide and the source disagree, the source wins.
@@ -126,7 +126,7 @@ What the entry emits:
 
 | Output | When |
 | --- | --- |
-| `@layer reset, components` (reset, tooltips) | Always (tooltips follow the `tooltips` flag alone, independent of `$generate-utility-classes`) |
+| `@layer reset, components` (reset, tooltips) | Always, the `[hidden]` rule included (tooltips follow the `tooltips` flag alone, independent of `$generate-utility-classes`) |
 | `@layer base` (base element styles, `.sr-only`) | `base` feature flag on (default), independent of `$generate-utility-classes` |
 | `@property` registrations (transform variables, `--wu-gap`, transition group variables) | Always, independent of feature flags |
 | Tokens (`:root` fixed block, light block, dark block, inverse blocks, dark fallback, high-contrast twins when set) | `theme` feature flag on (default), independent of `$generate-utility-classes` |
@@ -134,9 +134,9 @@ What the entry emits:
 
 Mixin-only projects keep `$generate-utility-classes: false` and still get every token.
 
-**Output size.** Is WovenUI's CSS output large? Not by default. Utility classes are off by default in the SCSS entry, so `@use "@wovenui/core"` emits only tokens and base styles, about 5.8 KB gzipped. Component styles through `@wovenui/core/mixins` emit only the rules you write, so output grows with your own rules, not with the framework. There is no purge step. Using the prebuilt file with every class (`dist/wovenui.min.css`)? See [Remove unused CSS with PurgeCSS](https://wovenui.com/guides/remove-unused-css/).
+**Output size.** Is WovenUI's CSS output large? Not by default. Utility classes are off by default in the SCSS entry, so `@use "@wovenui/core"` emits only tokens and base styles, about 6.0 KB gzipped. Component styles through `@wovenui/core/mixins` emit only the rules you write, so output grows with your own rules, not with the framework. There is no purge step. Using the prebuilt file with every class (`dist/wovenui.min.css`)? See [Remove unused CSS with PurgeCSS](https://wovenui.com/guides/remove-unused-css/).
 
-Every compiled entry that `@use`s `@wovenui/core` emits all of the above except the classes (about 5.8 KB gzipped). Load it once, in the global stylesheet.
+Every compiled entry that `@use`s `@wovenui/core` emits all of the above except the classes (about 6.0 KB gzipped). Load it once, in the global stylesheet.
 
 ### Package entries
 
@@ -169,11 +169,13 @@ Each CSS module or component `<style>` block is a separate compile. Load `@woven
 
 `@use "woven"` comes before `@use "@wovenui/core"`: both load the same configured modules, and configuring after `@wovenui/core` has loaded raises an error. `$generate-utility-classes: true` in the partial gives the classes in the global stylesheet only. The `@property` registrations come from the global stylesheet, so component mixins that read them (transforms, `gap()`, `fill()`, the transition property groups) need it on the page.
 
-Base layer (`base` flag): `body` sets `bg-base` and `text-regular`; buttons (`button`, `input` of type `submit`, `button`, `reset`) and fields (`input` without a type, text-like types, `textarea`, `select`) are styled from tokens with a `:focus-visible` outline in `--wu-border-focus`: buttons offset it by `--wu-border-focus-offset`, fields draw it at `outline-offset: 0`, so the field edge turns the focus color. Autofilled fields keep the surface background and regular text color. `code`, `pre`, `kbd` and `samp` use `--wu-font-family-mono`. A `select` with `multiple` or a `size` other than 1 keeps its natural height; a single-line `select` (`size="1"` included) takes `--wu-control-height-md`. Invalid fields use `--wu-danger` (`--wu-border-control` when no `danger` role exists). Removing a key the base layer reads (`$spacings` 1, 2, 4, `$font-sizes` `sm`, `$control-heights` `md`, `$font-families` `mono` and others) raises an error naming the map.
+Base layer (`base` flag): `body` sets `bg-base` and `text-regular`; buttons (`button`, `input` of type `submit`, `button`, `reset`) and fields (`input` without a type, text-like types, `textarea`, `select`) are styled from tokens with a `:focus-visible` outline in `--wu-border-focus`: buttons draw it at `--wu-border-focus-offset` (`0px` by default, so the ring hugs the edge) with a thin inset line in `--wu-text-on-brand` (a `box-shadow`, so the size does not change; your own `box-shadow` on the button replaces it), fields always draw it at 0, so the field edge turns the focus color. The same ring in your own rules is `focus-ring()`. Autofilled fields keep the surface background and regular text color. `code`, `pre`, `kbd` and `samp` use `--wu-font-family-mono`. A `select` with `multiple` or a `size` other than 1 keeps its natural height; a single-line `select` (`size="1"` included) takes `--wu-control-height-md`. Invalid fields use `--wu-danger` (`--wu-border-control` when no `danger` role exists). Removing a key the base layer reads (`$spacings` 1, 2, 4, `$font-sizes` `sm`, `$control-heights` `md`, `$font-families` `mono` and others) raises an error naming the map.
 
 ### Cascade layers
 
 Reset, base and components live in `@layer reset, base, components`. Utility classes and your own CSS are unlayered, so they always beat base styles without `!important`.
+
+The `hidden` attribute always hides: the reset layer sets `[hidden]:not([hidden="until-found" i]) { display: none !important }`, and an `!important` declaration in the first layer outranks every later layer and all unlayered CSS. A display class (`class="flex" hidden`), `.show` or `el.style.display = "block"` does not reveal a hidden element: remove the attribute (`el.hidden = false`). `hidden="until-found"` keeps its box, so find in page can reveal it.
 
 ### Direct access
 
@@ -289,6 +291,7 @@ There are no delay tokens and no disabled text token (disabled text uses opacity
 - Dark tokens: `[data-theme="dark"]`, and `:root:not([data-theme])` inside `@media (prefers-color-scheme: dark)`. Omit `data-theme` on the root to follow the OS.
 - Palette shades never change; role and theme tokens are redefined in dark.
 - Set `data-theme` on any element to re-theme its subtree.
+- Every theme block also sets `color-scheme` (`light` or `dark`), so scrollbars, date pickers and other native parts follow the theme; with `$enable-dark-mode: false` it is always `light`. It is a CSS property, not a token.
 - `data-theme="inverse"`: always the opposite of the page. Dark values on a light page (`[data-theme="inverse"]` shares the dark block); light values under `[data-theme="dark"]` (`[data-theme="dark"] [data-theme="inverse"]`), under the OS fallback (`:root:not([data-theme]) [data-theme="inverse"]` in the dark media query) and inside another inverse section (`[data-theme="inverse"] [data-theme="inverse"]` flips back: light values, or dark values when the outer inverse section has a `[data-theme="dark"]` ancestor or the OS fallback root; a light or dark section between the two inverse sections is not taken into account). One level of nesting is supported; deeper inverse nesting is not. Full theme token set, pure CSS, not emitted when `$enable-dark-mode` is false. Limit: it resolves against the nearest `[data-theme="dark"]` ancestor or the page, so inside a `[data-theme="light"]` section of a dark page it still gives light values; use `data-theme="dark"` there.
 
 ```html
@@ -397,7 +400,7 @@ A fill registered as a hue loses its text color and states, and the hand-made re
 
 - `prefers-dark { ... }`: `@media (prefers-color-scheme: dark)`.
 - `dark-mode { ... }`: applies exactly where the dark tokens resolve (on and under `[data-theme="dark"]`, an inverse section that resolves dark, and `:root:not([data-theme])` when the OS is dark), stopping at a nested `data-theme` section that resolves light. Emits CSS `@scope` (Chrome 118, Safari 17.4, Firefox 146; browsers without `@scope` ignore it). Inside a rule it matches that selector on a dark context element or inside one (`.logo:scope, .logo:is(:scope *)`); at the top level it applies to the dark context elements. Works in pseudo-element rules (`&::before`, `::placeholder`): the pseudo-element stays last. Emits nothing when `$enable-dark-mode` is false.
-- `dark-theme`: emits the dark token declarations (use inside your own selector).
+- `dark-theme`: emits the dark token declarations and `color-scheme: dark` (use inside your own selector).
 - `high-contrast { ... }`: `@media (forced-colors: active)`. This is the OS forced-colors mode, unrelated to `data-contrast`.
 
 ```scss
@@ -464,7 +467,7 @@ Namespaced loads work the same: with `@use "@wovenui/core" as woven;`, write `@i
 
 Modifiers always come **after** the utility, never before it. State and breakpoint can follow in either order: `shadow(md) hover lg` and `shadow(md) lg hover` give the same rule.
 
-Item order does not change the result. `apply()` emits items without a modifier first, then state items, then each breakpoint from the smallest up as one `@media` block: its items without a state first, then its state rules inside the same block, one rule per state. `apply(flex md, hide)` and `apply(hide, flex md)` both hide the element below `md` and make it flex from `md` up. States follow the LVHA order: first-child, last-child, only-child, first-of-type, last-of-type, empty, target, visited, checked, placeholder-shown, required, valid, invalid, read-only, group-hover, focus-within, hover, focus, focus-visible, active, enabled, disabled, so `focus` beats `hover` and `disabled` beats every interactive state.
+Item order across groups does not change the result. `apply()` emits items without a modifier first, then state items, then each breakpoint from the smallest up as one `@media` block: its items without a state first, then its state rules inside the same block, one rule per state. Inside a group, items keep your order, except `gap`, `gap-x`, `gap-y`, `stretch`, `space-x` and `space-y`: they come last, so the child rules they write follow the parent's declarations (`apply(gap(2), p(4))` equals `apply(p(4), gap(2))`). `apply(flex md, hide)` and `apply(hide, flex md)` both hide the element below `md` and make it flex from `md` up. States follow the LVHA order: first-child, last-child, only-child, first-of-type, last-of-type, empty, target, visited, checked, placeholder-shown, required, valid, invalid, read-only, group-hover, focus-within, hover, focus, focus-visible, active, enabled, disabled, so `focus` beats `hover` and `disabled` beats every interactive state.
 
 ```scss
 @use "@wovenui/core" as *;
@@ -692,8 +695,8 @@ Object fit and background size (classes `.fit-cover`, `.bg-cover` and the others
 
 `translate($x, [$y])`, `translate-x($v)`, `translate-y($v)`, `translate-z($v)`, `scale($v)`, `scale-x($v)`, `scale-y($v)`, `rotate($angle)`, `skew-x($angle)`, `skew-y($angle)`, `origin($value)` (an `$origin-values` key such as `top-left` gives `top left`, like `.origin-top-left`; otherwise the `transform-origin` grammar: one part, two parts horizontal then vertical (`left 10px`) or two keywords in either order (`top left`), then an optional z length, not a percentage (`left top 10px`), each part a position keyword, length, percentage, `calc()` or `var()`; a CSS-wide keyword stands alone and a value with a `var()` part is checked part by part only; a quoted value reads as unquoted (`origin("top left")`), and `calc()` and `var()` parts stay whole in a namespaced `woven.apply(origin(calc(10px + 5%) var(--y)))`; anything else raises an error), `apply-transform`.
 
-- Translate: a unitless number is a spacing key (`translate-x(4)` gives `var(--wu-space-4)`, `translate-x(-4)` gives `calc(-1 * var(--wu-space-4))`); fraction keys `25p`, `33p`, `50p`, `66p`, `75p`, `100p` (and `-25p`) give percentages; values with units pass through (`translate-x(1rem)`). A number that is not a key (`translate-x(7)`) raises an error. Classes exist for keys 0 to 20 and the fractions (`.translate-x-4`, `.-translate-y-50p`).
-- Scale: a class key gives its factor (`scale(150)` is `1.5`, as `.scale-150`); other values pass through as factors (`scale(1.5)`).
+- Translate: a unitless number is a spacing key (`translate-x(4)` gives `var(--wu-space-4)`, `translate-x(-4)` gives `calc(-1 * var(--wu-space-4))`); `$translate-fractions` keys `25p`, `33p`, `50p`, `66p`, `75p`, `100p` (and `-25p`) give percentages; values with units pass through (`translate-x(1rem)`). A number that is not a key (`translate-x(7)`) raises an error. Classes exist for keys 0 to 20 and the fractions (`.translate-x-4`, `.-translate-y-50p`).
+- Scale: a `$scale-values` key gives its factor (`scale(150)` is `1.5`, as `.scale-150`); other values pass through as factors (`scale(1.5)`).
 - Rotate: `rotate(45)` is the `$rotation-values` key (45deg, as `.rotate-45`; keys 0, 45, 90, 180, 270, negated for `-45`); other angles need a unit (`rotate(30deg)`). Skew has no keys: write a unit (`skew-x(6deg)`). 0 is written `0deg`; any other unitless number or word raises an error.
 
 ### Transitions
@@ -714,7 +717,7 @@ Object fit and background size (classes `.fit-cover`, `.bg-cover` and the others
 - Single: `backdrop-filter($value)`, `backdrop-blur($v)` (none, sm, md, lg, xl, 2xl or a length in px, rem, em), `backdrop-brightness($v)`, `backdrop-contrast($v)`, `backdrop-grayscale($v)`, `backdrop-hue-rotate($v)` (key or angle; class `.backdrop-hue-rotate-{key}`), `backdrop-invert($v)`, `backdrop-saturate($v)`, `backdrop-sepia($v)`. Keys match as numbers or strings (`backdrop-brightness(90)` gives `brightness(90%)`); other values must be a percentage (blur: length, hue rotate: angle), unitless 0, `calc()` or `var()`, else an error
 - Combine several: start with `backdrop-layer`, then the single mixins
 - Presets: `backdrop-frosted`, `backdrop-glass`, `backdrop-dark-glass`, `backdrop-crystal`, `backdrop-matte`, `backdrop-none`
-- Every `backdrop-filter` is emitted with `-webkit-backdrop-filter`. The value maps and `$backdrop-filter-presets` are `!default` (configurable)
+- Every `backdrop-filter` is emitted with `-webkit-backdrop-filter`. The value maps (`$backdrop-blur-values`, `$backdrop-brightness-values`, `$backdrop-contrast-values`, `$backdrop-grayscale-values`, `$backdrop-hue-rotate-values`, `$backdrop-invert-values`, `$backdrop-saturate-values`, `$backdrop-sepia-values`) and `$backdrop-filter-presets` are `!default` (configurable)
 - `generate-backdrop-filter-utilities` is a class generator, **standalone**
 
 ### Animations (standalone)
@@ -726,11 +729,12 @@ Object fit and background size (classes `.fit-cover`, `.bg-cover` and the others
 - Media: `media-up($bp)`, `media-down($bp)`, `media-between($lower, $upper)`, `media-only($bp)`. Accept breakpoint names (an unquoted `2xl` works) or lengths (`media-up(873px)`); a unitless number that is not a name raises an error. Ranges end 0.02px below the upper breakpoint. `media-only()` takes a length in the breakpoint unit; another unit raises an error.
 - Container: `container-up($size, [$name])`, `container-down`, `container-between($lower, $upper, [$name])`, `container-only`, `container-query($size, [$name])` (a breakpoint name resolves to its width, a length or `calc()` is used as is; any other word or a unitless number raises an error), `container-type([$type: inline-size])`, `container-name($name)`
 - Preferences and features: `prefers-dark`, `dark-mode`, `reduced-motion`, `high-contrast`, `touch`, `fine-pointer`, `landscape`, `portrait`, `print`, `display-mode([$mode])`, `supports($property)` (a quoted declaration with a colon, `supports("display: grid")`; anything else raises an error)
+- Focus: `focus-ring([$offset])` **works inside `apply()`, no content block**: `outline` from `border-focus-width` and `border-focus`, `outline-offset` from `border-focus-offset` or `$offset`: a `$border-widths` key (`focus-ring(2)` is `var(--wu-border-width-2)`), a negated key (`focus-ring(-2)`, ring inside the edge), a length, `calc()`, `var()` or a CSS-wide keyword. `apply(focus-ring focus-visible)`, or `@include focus-ring;` in a `:focus-visible` rule. No utility class. With the `theme` flag off the ring takes `currentcolor`.
 - Layout helpers: `aspect-ratio($ratio, [$height])` (`aspect-ratio(16, 9)` or `aspect-ratio("16/9")` give `16 / 9`; an unquoted `16/9` is Sass division, which warns and passes 1.78), `dvh`, `safe-area-inset($property, $position)` (`$position` is `top`, `right`, `bottom` or `left`)
 
 ### Theme and components
 
-`dark-theme` (emits dark token declarations), `tooltip-variables` (tooltip defaults: `--wu-tooltip--Background`, `--wu-tooltip--Color`, `--wu-tooltip--ShadowColor`, `--wu-tooltip--ZIndex`, `--wu-tooltip--TransitionDuration`, `--wu-tooltip--TransitionTimingFunction`, `--wu-tooltip--TransitionDelay`, `--wu-tooltip--FontSize`, `--wu-tooltip--FontWeight`, `--wu-tooltip--TextTransform`, `--wu-tooltip--WidthSmall`, `--wu-tooltip--WidthMedium`, `--wu-tooltip--WidthLarge`, `--wu-tooltip--BorderRadius`; tooltips show on hover and `:focus-visible`; every theme block re-declares `--wu-tooltip--Background` and `--wu-tooltip--Color`, so a tooltip inside a `data-theme` section takes that section's colors)
+`dark-theme` (emits dark token declarations and `color-scheme: dark`), `tooltip-variables` (tooltip defaults: `--wu-tooltip--Background`, `--wu-tooltip--Color`, `--wu-tooltip--ShadowColor`, `--wu-tooltip--ZIndex`, `--wu-tooltip--TransitionDuration`, `--wu-tooltip--TransitionTimingFunction`, `--wu-tooltip--TransitionDelay`, `--wu-tooltip--FontSize`, `--wu-tooltip--FontWeight`, `--wu-tooltip--TextTransform`, `--wu-tooltip--WidthSmall`, `--wu-tooltip--WidthMedium`, `--wu-tooltip--WidthLarge`, `--wu-tooltip--BorderRadius`; tooltips show on hover and `:focus-visible`; every theme block re-declares `--wu-tooltip--Background` and `--wu-tooltip--Color`, so a tooltip inside a `data-theme` section takes that section's colors)
 
 ### Functions
 
@@ -751,6 +755,7 @@ $default-unit: rem;
 $parent-selector: ""; // e.g. ".app" scopes every class under .app
 $base-size: 1rem; // html font-size
 $column-count: 12;
+$enable-debugger: false; // true adds .WovenUI-Debugger-Wrapper, an overlay naming the active breakpoint
 ```
 
 Feature flags (`$feature-flags`, all `true`): alignments, animations, backdrops, base, borders, container, container-queries, cursors, displays, flex, grid, opacity, position, shadows, sizing, spacing, tooltips, theme, transforms, transitions, typography, z-index. A flag missing from the map counts as on. Each flag owns its classes (`.flex` and `.grid` belong to `flex` and `grid`; `displays: false` keeps them). `base` controls the base element layer and works without `$generate-utility-classes`; the reset has no flag. Turning a flag off removes its classes; `theme` off also removes all tokens and `--wu-font-family` (base elements use the `$font-family` value), makes scale mixins output raw values (`p(4)` is `1rem`), and makes color names in `bg()`, `text-color()`, `border-color()` (`bg(brand)`, `bg(red, 600)`, `text-color(muted)`) and `token()` raise an error saying the flag is off. `black`, `white` and `transparent` are emitted as plain colors, `text-on-color()` is computed at compile time, and `border()` without a color sets no `border-color` (the border takes `currentcolor`).
@@ -821,7 +826,7 @@ $high-contrast-light: (); // overrides only, empty: nothing emitted
 $high-contrast-dark: (); // overrides only, empty: nothing emitted
 ```
 
-Built-in theme defaults (light / dark; `core/docs/TOKENS.md` is generated from the source): `bg-base` #fbfafc / #1a1a1a, `bg-surface` #fff / #2e2e2e, `bg-alternate` gray 100 / #242424, `bg-raised` #fff / #3a3a3a, `bg-hover` gray 100 / #454545, `bg-selected` brand 50 / brand 950, `bg-disabled` gray 100 / #333, `text-regular` #1a1a1a / #f1f1f1, `text-muted` #666 / #b2b2b2, `text-subtle` #949494 / #6e6e6e, `text-inverted` #fff / #1a1a1a, `text-link` brand 700 / brand 300, `text-link-hover` brand 800 / brand 200, `border-regular` rgb(0 0 0 / 8%) / rgb(255 255 255 / 4%), `border-strong` rgb(0 0 0 / 12%) / rgb(255 255 255 / 12%), `border-control` rgb(0 0 0 / 45%) / rgb(255 255 255 / 41%), `border-control-hover` rgb(0 0 0 / 60%) / rgb(255 255 255 / 60%), `border-focus` brand 600 / brand 400, `border-focus-width` 2px, `border-focus-offset` 2px.
+Built-in theme defaults (light / dark; `core/docs/TOKENS.md` is generated from the source): `bg-base` #fbfafc / #1a1a1a, `bg-surface` #fff / #2e2e2e, `bg-alternate` gray 100 / #242424, `bg-raised` #fff / #3a3a3a, `bg-hover` gray 100 / #454545, `bg-selected` brand 50 / brand 950, `bg-disabled` gray 100 / #333, `text-regular` #1a1a1a / #f1f1f1, `text-muted` #666 / #b2b2b2, `text-subtle` #949494 / #6e6e6e, `text-inverted` #fff / #1a1a1a, `text-link` brand 700 / brand 300, `text-link-hover` brand 800 / brand 200, `border-regular` rgb(0 0 0 / 8%) / rgb(255 255 255 / 4%), `border-strong` rgb(0 0 0 / 12%) / rgb(255 255 255 / 12%), `border-control` rgb(0 0 0 / 45%) / rgb(255 255 255 / 41%), `border-control-hover` rgb(0 0 0 / 60%) / rgb(255 255 255 / 60%), `border-focus` brand 600 / brand 400, `border-focus-width` 2px, `border-focus-offset` 0px.
 
 ---
 
@@ -866,6 +871,7 @@ WovenUI 2 fails at compile time instead of emitting broken CSS. Every message na
 | `$light-theme: ("space-4": 2rem)`, `("red-500": ...)` | Error: custom token reuses a palette, basic color or scale token name |
 | `$color-primitives` with a hue also in `$semantic-colors`, or a name `error`, `black`, `link` or `opacity` | Error: name collision |
 | Animation `$props` with unknown keys (`animate-spin((durration: 2s))`) | Error: unknown key (lists valid keys) |
+| `focus-ring(3)`, `focus-ring(50%)`, `focus-ring(inset)` | Error: not a configured key / unknown value (lists the `$border-widths` keys) |
 | `fit-position(foo)`, `fit-position(4)`, `fit-position(left 1px top 2px 3px)` | Error: not an object-position part (lists keys and keywords) / more than four parts |
 | `fit-position(top top)`, `fit-position(center 10px 20px)`, `fit-position(inherit 10px)`, `origin(left left left)`, `origin(left top 10%)` | Error: not an object-position (or transform-origin) value, with the reason and the accepted forms |
 | `$semantic-colors`, `$color-primitives` or `$basic-colors` with a name `cover` or `contain`, or a theme key `bg-cover` | Error: the color class would be the background-size class |
@@ -998,12 +1004,7 @@ WovenUI 2 fails at compile time instead of emitting broken CSS. Every message na
 
 // Brand button
 .button {
-    @include apply(inline-flex, x-center, gap(2), px(4), py(2), rounded(md), bg(brand), text-color(on-brand), cursor(pointer), transition-colors, duration(150), ease(out), bg(brand-hover) hover, bg(brand-active) active);
-
-    &:focus-visible {
-        outline: token(border-focus-width) solid token(border-focus);
-        outline-offset: token(border-focus-offset);
-    }
+    @include apply(inline-flex, x-center, gap(2), px(4), py(2), rounded(md), bg(brand), text-color(on-brand), cursor(pointer), transition-colors, duration(150), ease(out), bg(brand-hover) hover, bg(brand-active) active, focus-ring focus-visible);
 }
 
 // Danger alert

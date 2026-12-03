@@ -1,0 +1,21 @@
+{
+    "is-css-var": "Internal helper exported with the module; mixins accept var() as is",
+    "get-css-var": "Internal helper exported with the module; mixins accept var() as is",
+    "feature-enabled": "Internal helper exported with the module; reads $feature-flags for the class generators",
+    "to-number-raw": "Internal helper exported with the module; to-number() is the public parser",
+    "str-replace": "Internal helper exported with the module; use sass:string",
+    "strip-quotes": "Internal helper exported with the module; use string.unquote()",
+    "str-trim": "Internal helper exported with the module; use sass:string",
+    "split": "Internal helper exported with the module; use string.split()",
+    "get-type": "Internal helper exported with the module; use meta.type-of()",
+    "strip-unit": "Internal helper exported with the module; use math.div()",
+    "safe-unit-name": "Internal helper exported with the module; builds keyframe names",
+    "fix-units": "Internal helper exported with the module; mixins add units themselves",
+    "get-rounded-value": "Internal helper exported with the module; rounded() resolves the key",
+    "$colors-constants": "CSS named colors behind color parsing; not configurable",
+    "$units": "Unit list of the value parser; not meant to be changed",
+    "$default-container-name": "No source file reads it",
+    "$border-styles": "Fixed list; border-style() in the guide names every value",
+    "$negative-rotation-values": "Derived negatives of $rotation-values, described with rotate()",
+    "$translate-keys": "Derived from $spacings and $translate-fractions, described with translate()"
+}
