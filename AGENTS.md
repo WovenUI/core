@@ -72,7 +72,7 @@ Also: `CHANGELOG.md`, `README.md`, `dist/` (build output).
 
 ## 5. Writing WovenUI code
 
-Full usage guide: https://wovenui.com/llms-full.txt. Documentation: https://wovenui.com/core/.
+Full usage guide: [wovenui.com/llms-full.txt](https://wovenui.com/llms-full.txt). Documentation: [wovenui.com/core](https://wovenui.com/core/).
 
 - Modifiers come after the utility inside `apply()`: state and breakpoint in either order (`shadow(md) hover lg` or `shadow(md) lg hover`).
   ```scss
